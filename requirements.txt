@@ -1,2 +1,6 @@
 qdrant-client[fastembed]
 python-dotenv
+langgraph
+langchain-groq
+fastmcp
+langfuse
