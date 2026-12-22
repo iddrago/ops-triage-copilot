@@ -1,0 +1,4 @@
+{"id": "t1", "query": "async Postgres checkpointer cancels mid-run and overwrites newer checkpoint writes", "expected_issue_numbers": [8810], "should_refuse": false}
+{"id": "t2", "query": "durability='sync' checkpoint ordering unenforced during post-crash recovery", "expected_issue_numbers": [8234], "should_refuse": false}
+{"id": "t3", "query": "thread_ts should be a datetime object instead of checkpoint id", "expected_issue_numbers": [634], "should_refuse": false}
+{"id": "t4", "query": "How do I bake a sourdough loaf in a Dutch oven at 230C?", "expected_issue_numbers": [], "should_refuse": true}

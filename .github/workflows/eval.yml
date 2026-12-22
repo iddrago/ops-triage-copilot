@@ -1,0 +1,40 @@
+name: Retrieval Eval Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    env:
+      HF_HUB_DISABLE_PROGRESS_BARS: "1"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          pip install --upgrade pip
+          pip install qdrant-client[fastembed] python-dotenv
+
+      - name: Cache FastEmbed models
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/fastembed
+          key: fastembed-${{ runner.os }}-v1
+
+      - name: Build local Qdrant index
+        run: python -c "import sys; sys.path.insert(0, 'src'); from retriever import HybridRetriever; r = HybridRetriever(); r.build_index(); r.client.close()"
+
+      - name: Run Golden Eval Suite
+        run: python evals/run_eval.py

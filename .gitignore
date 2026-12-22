@@ -1,0 +1,9 @@
+cat <<'EOF' > .gitignore
+.env
+.venv/
+__pycache__/
+*.pyc
+data/qdrant_local/
+data/triage.db
+.DS_Store
+EOF
